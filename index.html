@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espace Uélé — Art Culinaire Congolais à Lubumbashi</title>
+  <meta name="description" content="Espace Uélé est un restaurant à Lubumbashi qui célèbre l'art culinaire congolais avec une touche moderne. Découvrez nos plats authentiques : crocodile, canard à la mwamba, escargot et bien plus." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://espaceuele.com/" />
+  <meta property="og:title" content="Espace Uélé — Art Culinaire Congolais" />
+  <meta property="og:description" content="Découvrez l'art culinaire congolais revisité avec modernité à Lubumbashi." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAAwklEQVRYhe2WQQ6CMBBFn5IuXHoH8AS6cOHKpYkH8AS6I97EhUsXHoAT6IIYYgIFpqWlM0nf6v3pTDttgYiIiMgfAVgDR+AsaVsLsALWwBnY2M0P2BuAHXAFHsANGACjpE8D7oGjpMsv4ClgBlyAt6QzMAdm8R4BU2BiNwdgGO8RMAUmdnMABvEeAVNgYjcHYBDvETAFJnZzAAbxHgFTYGI3B2AQ7xEwBSZ2cwAG8R4BU2BiNwdgEO8RMAUmdnMABvEeAVNgYjcHIC0iIiIifzwBxjIVOzAEsKUAAAAASUVORK5CYII=" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --brown-deep: #2C1A0E;
+      --brown-mid: #5C3317;
+      --terracotta: #C4612A;
+      --amber: #D4873A;
+      --gold: #E8B84B;
+      --cream: #F7EDD8;
+      --warm-white: #FBF6EE;
+      --text-dark: #1A0F06;
+      --text-mid: #5C3317;
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 28px;
+      --shadow-soft: 0 8px 32px rgba(44,26,14,0.12);
+      --shadow-card: 0 4px 20px rgba(44,26,14,0.10);
+      --transition: 0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(44, 26, 14, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(232,184,75,0.15);
+      transition: box-shadow var(--transition);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--terracotta), var(--gold));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: -1px;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1;
+    }
+    .nav-logo-sub {
+      font-size: 0.63rem;
+      color: var(--gold);
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(247,237,216,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--terracotta), var(--amber)) !important;
+      color: #fff !important;
+      padding: 10px 22px !important;
+      border-radius: 50px !important;
+      font-weight: 500 !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { opacity: 0.88 !important; }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .burger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: var(--brown-deep);
+      padding: 20px 5% 32px;
+      z-index: 999;
+      border-bottom: 2px solid var(--terracotta);
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block;
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 1.05rem;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 72px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--brown-deep) 0%, var(--brown-mid) 60%, #3d1f0a 100%);
+    }
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      background: url('https://picsum.photos/seed/africandish99/1600/900') center/cover no-repeat;
+      opacity: 0.15;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(232,184,75,0.05) 0, rgba(232,184,75,0.05) 1px, transparent 0, transparent 40px),
+        repeating-linear-gradient(-45deg, rgba(232,184,75,0.05) 0, rgba(232,184,75,0.05) 1px, transparent 0, transparent 40px);
+      background-size: 40px 40px;
+    }
+    .hero-deco {
+      position: absolute;
+      top: -120px; right: -80px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,97,42,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-deco-2 {
+      position: absolute;
+      bottom: -100px; left: -80px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,184,75,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 40px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,184,75,0.12);
+      border: 1px solid rgba(232,184,75,0.28);
+      color: var(--gold);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-sub {
+      font-size: 1.02rem;
+      color: rgba(247,237,216,0.68);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--terracotta), var(--amber));
+      color: #fff;
+      padding: 15px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 24px rgba(196,97,42,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(196,97,42,0.5); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--cream);
+      padding: 15px 32px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(247,237,216,0.28);
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 0.95rem;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(232,184,75,0.06); }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(247,237,216,0.5);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+    .hero-image-wrap { position: relative; }
+    .hero-img-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+    .hero-img-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-img-badge {
+      position: absolute;
+      bottom: 24px; left: 24px;
+      background: rgba(44,26,14,0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(232,184,75,0.22);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-img-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #4CAF50;
+      box-shadow: 0 0 0 3px rgba(76,175,80,0.25);
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px rgba(76,175,80,0.25); } 50% { box-shadow: 0 0 0 7px rgba(76,175,80,0.08); } }
+    .hero-img-badge-text { color: var(--cream); font-size: 0.82rem; font-weight: 500; }
+    .hero-img-badge-sub { color: rgba(247,237,216,0.5); font-size: 0.72rem; }
+    .hero-float-card {
+      position: absolute;
+      top: -16px; right: -16px;
+      background: rgba(44,26,14,0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(232,184,75,0.22);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-align: center;
+      z-index: 3;
+    }
+    .hero-float-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); font-weight: 700; line-height: 1; }
+    .hero-float-label { font-size: 0.7rem; color: rgba(247,237,216,0.5); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+    /* SECTIONS */
+    section { padding: 100px 5%; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--terracotta);
+      font-size: 0.76rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .section-tag::before { content: ''; display: block; width: 28px; height: 2px; background: var(--terracotta); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      font-weight: 700;
+      color: var(--brown-deep);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .section-title span { color: var(--terracotta); font-style: italic; }
+    .section-desc { font-size: 1rem; color: var(--text-mid); line-height: 1.75; max-width: 560px; }
+
+    /* A PROPOS */
+    #apropos { background: var(--warm-white); }
+    .apropos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .apropos-img-wrap { position: relative; }
+    .apropos-img-main { border-radius: 20px; overflow: hidden; aspect-ratio: 4/5; box-shadow: var(--shadow-soft); }
+    .apropos-img-main img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .apropos-img-main:hover img { transform: scale(1.04); }
+    .apropos-img-secondary {
+      position: absolute;
+      bottom: -32px; right: -32px;
+      width: 54%;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      border: 6px solid var(--warm-white);
+      box-shadow: var(--shadow-soft);
+    }
+    .apropos-img-secondary img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .apropos-experience {
+      position: absolute;
+      top: 28px; left: -28px;
+      background: linear-gradient(135deg, var(--terracotta), var(--amber));
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      z-index: 2;
+    }
+    .apropos-exp-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; line-height: 1; }
+    .apropos-exp-label { font-size: 0.7rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px; }
+    .apropos-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+    .feature-item {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .feature-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+    .feature-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, rgba(196,97,42,0.1), rgba(232,184,75,0.1));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--terracotta);
+      flex-shrink: 0;
+    }
+    .feature-title { font-weight: 600; font-size: 0.88rem; color: var(--brown-deep); margin-bottom: 3px; }
+    .feature-desc { font-size: 0.78rem; color: var(--text-mid); line-height: 1.5; }
+
+    /* MENU */
+    #menu { background: var(--brown-deep); position: relative; overflow: hidden; }
+    #menu::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(232,184,75,0.04) 0, rgba(232,184,75,0.04) 1px, transparent 0, transparent 40px),
+        repeating-linear-gradient(-45deg, rgba(232,184,75,0.04) 0, rgba(232,184,75,0.04) 1px, transparent 0, transparent 40px);
+      background-size: 40px 40px;
+    }
+    #menu .section-title { color: var(--cream); }
+    #menu .section-tag { color: var(--gold); }
+    #menu .section-tag::before { background: var(--gold); }
+    #menu .section-desc { color: rgba(247,237,216,0.62); }
+    .menu-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 52px; flex-wrap: wrap; gap: 24px; position: relative; z-index: 1; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; z-index: 1; }
+    .menu-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(232,184,75,0.1);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .menu-card:hover { transform: translateY(-6px); border-color: rgba(232,184,75,0.28); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+    .menu-card-img { aspect-ratio: 3/2; overflow: hidden; position: relative; }
+    .menu-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .menu-card:hover .menu-card-img img { transform: scale(1.08); }
+    .menu-card-tag {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--terracotta);
+      color: #fff; font-size: 0.68rem; padding: 4px 11px; border-radius: 50px; font-weight: 500;
+    }
+    .menu-card-body { padding: 22px; }
+    .menu-card-title { font-family: 'Playfair Display', serif; font-size: 1.18rem; color: var(--cream); margin-bottom: 8px; }
+    .menu-card-desc { font-size: 0.83rem; color: rgba(247,237,216,0.52); line-height: 1.62; }
+    .menu-card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 18px; padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .menu-card-meta { display: flex; align-items: center; gap: 6px; color: var(--gold); font-size: 0.8rem; }
+
+    /* GALERIE */
+    #galerie { background: var(--cream); }
+    .galerie-header { text-align: center; margin-bottom: 48px; }
+    .galerie-header .section-tag { justify-content: center; }
+    .galerie-header .section-title { text-align: center; }
+    .galerie-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 16px; }
+    .galerie-item { border-radius: var(--radius-md); overflow: hidden; position: relative; cursor: pointer; }
+    .galerie-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .galerie-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .galerie-item:hover img { transform: scale(1.06); }
+    .galerie-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(44,26,14,0.55), rgba(196,97,42,0.28));
+      opacity: 0; transition: opacity var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .galerie-item:hover .galerie-overlay { opacity: 1; }
+    .galerie-overlay-icon { color: #fff; transform: scale(0.7); transition: transform var(--transition); }
+    .galerie-item:hover .galerie-overlay-icon { transform: scale(1); }
+
+    /* CONTACT */
+    #contact { background: var(--warm-white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 72px; align-items: start; }
+    .contact-info-card {
+      background: var(--brown-deep);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-info-card::after {
+      content: '';
+      position: absolute; bottom: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,97,42,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-info-card .section-title { color: var(--cream); font-size: 1.75rem; }
+    .contact-info-card .section-tag { color: var(--gold); }
+    .contact-info-card .section-tag::before { background: var(--gold); }
+    .contact-info-card .section-desc { color: rgba(247,237,216,0.62); margin-bottom: 32px; }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
+    .contact-item { display: flex; align-items: flex-start; gap: 14px; }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(232,184,75,0.1);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-item-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(247,237,216,0.38); margin-bottom: 3px; }
+    .contact-item-value { color: var(--cream); font-size: 0.9rem; font-weight: 500; line-height: 1.5; }
+    .contact-socials {
+      display: flex; gap: 10px;
+      margin-top: 32px; padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      position: relative; z-index: 1;
+    }
+    .social-btn {
+      width: 42px; height: 42px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(247,237,216,0.65);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      text-decoration: none;
+    }
+    .social-btn:hover { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+
+    /* FORM */
+    .contact-form-wrap {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-soft);
+    }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--brown-deep); margin-bottom: 6px; }
+    .form-sub { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 32px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--brown-mid); margin-bottom: 8px; }
+    .form-label span { color: var(--terracotta); }
+    .form-control {
+      width: 100%; padding: 14px 18px;
+      border: 1.5px solid #E8DDD0;
+      border-radius: var(--radius-md);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--warm-white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none; resize: none;
+    }
+    .form-control:focus { border-color: var(--terracotta); box-shadow: 0 0 0 4px rgba(196,97,42,0.08); }
+    .form-control.error { border-color: #e53e3e; }
+    .form-error { color: #e53e3e; font-size: 0.76rem; margin-top: 5px; display: none; }
+    .form-error.show { display: block; }
+    .form-submit {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, var(--terracotta), var(--amber));
+      color: #fff; border: none;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 24px rgba(196,97,42,0.35);
+    }
+    .form-submit:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 32px rgba(196,97,42,0.45); }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown-deep);
+      color: var(--cream);
+      padding: 72px 5% 36px;
+      position: relative; overflow: hidden;
+    }
+    footer::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--terracotta));
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1200px; margin: 0 auto;
+      padding-bottom: 52px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-logo-name { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700; color: var(--cream); }
+    .footer-logo-tagline { font-size: 0.72rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+    .footer-desc { font-size: 0.86rem; color: rgba(247,237,216,0.52); line-height: 1.7; margin-bottom: 22px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-col-title { font-weight: 600; font-size: 0.88rem; color: var(--cream); margin-bottom: 18px; letter-spacing: 0.5px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: rgba(247,237,216,0.52); text-decoration: none; font-size: 0.86rem; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1200px; margin: 26px auto 0;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copyright { font-size: 0.8rem; color: rgba(247,237,216,0.38); }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a { font-size: 0.8rem; color: rgba(247,237,216,0.38); text-decoration: none; transition: color var(--transition); }
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* WHATSAPP FLOAT */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px;
+      z-index: 9000;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .wa-tooltip {
+      background: var(--brown-deep);
+      color: var(--cream);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      box-shadow: var(--shadow-soft);
+      opacity: 0; transform: translateX(10px);
+      transition: opacity var(--transition), transform var(--transition);
+      pointer-events: none;
+    }
+    .wa-float:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+    .wa-btn {
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.42);
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: wa-bounce 3s ease-in-out infinite;
+    }
+    .wa-btn:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,0.55); animation: none; }
+    @keyframes wa-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      nav .nav-links { display: none; }
+      .burger { display: flex; }
+      .hero-content { grid-template-columns: 1fr; gap: 40px; }
+      .hero-image-wrap { order: -1; }
+      .hero-float-card { top: -12px; right: -12px; }
+      .hero-stats { gap: 20px; }
+      section { padding: 72px 5%; }
+      .apropos-grid { grid-template-columns: 1fr; gap: 56px; }
+      .apropos-img-secondary { right: -12px; bottom: -16px; }
+      .apropos-experience { left: -14px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .galerie-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+      .galerie-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 30px 22px; }
+      .contact-info-card { padding: 30px 22px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .apropos-features { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-h1 { font-size: 2.1rem; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-outline { justify-content: center; text-align: center; }
+      .galerie-grid { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+      .galerie-item:nth-child(1) { grid-column: span 1; }
+      .wa-float { bottom: 18px; right: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav role="navigation" aria-label="Navigation principale">
+  <a href="#hero" class="nav-logo" aria-label="Espace Uélé — Accueil">
+    <div class="nav-logo-mark">UE</div>
+    <div>
+      <span class="nav-logo-text">Espace Uélé</span>
+      <span class="nav-logo-sub">Art Culinaire Congolais</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#apropos">À Propos</a></li>
+    <li><a href="#menu">Notre Menu</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact" class="nav-cta">Réserver</a></li>
+  </ul>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" id="burgerBtn">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menu mobile">
+  <a href="#apropos" class="mobile-link">À Propos</a>
+  <a href="#menu" class="mobile-link">Notre Menu</a>
+  <a href="#galerie" class="mobile-link">Galerie</a>
+  <a href="#contact" class="mobile-link">Contact &amp; Réservation</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" aria-labelledby="hero-h1">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-img" role="presentation"></div>
+  <div class="hero-pattern" role="presentation"></div>
+  <div class="hero-deco" role="presentation"></div>
+  <div class="hero-deco-2" role="presentation"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">
+        <i data-lucide="award" style="width:14px;height:14px;"></i>
+        Cuisine Authentique Congolaise
+      </div>
+      <h1 id="hero-h1" class="hero-h1">
+        L'Art Culinaire
+        <em>Congolais Revisité</em>
+      </h1>
+      <p class="hero-sub">
+        Espace Uélé célèbre la richesse des saveurs congolaises avec une touche moderne et raffinée. Découvrez des plats préparés avec passion à Lubumbashi, ouverts tous les jours dès 12H00.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">
+          <i data-lucide="utensils" style="width:17px;height:17px;"></i>
+          Voir le Menu
+        </a>
+        <a href="#contact" class="btn-outline">
+          <i data-lucide="calendar" style="width:17px;height:17px;"></i>
+          Réserver une Table
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">9+</div>
+          <div class="stat-label">Plats Signatures</div>
+        </div>
+        <div>
+          <div class="stat-num">12H</div>
+          <div class="stat-label">Ouverture</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Authenticité</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-float-card">
+        <div class="hero-float-num">7/7</div>
+        <div class="hero-float-label">Jours Ouverts</div>
+      </div>
+      <div class="hero-img-frame">
+        <img src="https://picsum.photos/seed/congofood77/600/750" alt="Plats traditionnels congolais préparés à Espace Uélé, Lubumbashi" loading="lazy" />
+      </div>
+      <div class="hero-img-badge">
+        <div class="hero-img-dot"></div>
+        <div>
+          <div class="hero-img-badge-text">Ouvert Aujourd'hui</div>
+          <div class="hero-img-badge-sub">À partir de 12H00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section id="apropos" aria-labelledby="apropos-h2">
+  <div class="section-inner">
+    <div class="apropos-grid">
+      <div class="apropos-img-wrap">
+        <div class="apropos-img-main">
+          <img src="https://picsum.photos/seed/africanrestaurant12/600/750" alt="Cadre chaleureux et authentique du restaurant Espace Uélé à Lubumbashi" loading="lazy" />
+        </div>
+        <div class="apropos-img-secondary">
+          <img src="https://picsum.photos/seed/kitchenlocal44/400/400" alt="Cuisine traditionnelle préparée avec des ingrédients locaux" loading="lazy" />
+        </div>
+        <div class="apropos-experience">
+          <div class="apropos-exp-num">+9</div>
+          <div class="apropos-exp-label">Spécialités</div>
+        </div>
+      </div>
+      <div>
+        <p class="section-tag">Notre Histoire</p>
+        <h2 id="apropos-h2" class="section-title">Un espace dédié à <span>l'excellence</span> culinaire</h2>
+        <p class="section-desc">
+          Espace Uélé est un cadre qui fait la promotion de l'art culinaire congolais. Nous mettons en avant les produits du terroir avec une touche moderne, créant une expérience gastronomique unique qui honore nos racines tout en embrassant la créativité contemporaine.
+        </p>
+        <div class="apropos-features">
+          <div class="feature-item fade-up delay-1">
+            <div class="feature-icon"><i data-lucide="leaf" style="width:20px;height:20px;"></i></div>
+            <div>
+              <div class="feature-title">Ingrédients Locaux</div>
+              <div class="feature-desc">Produits frais et authentiques du terroir congolais.</div>
+            </div>
+          </div>
+          <div class="feature-item fade-up delay-2">
+            <div class="feature-icon"><i data-lucide="flame" style="width:20px;height:20px;"></i></div>
+            <div>
+              <div class="feature-title">Saveurs Authentiques</div>
+              <div class="feature-desc">Recettes traditionnelles revisitées avec modernité.</div>
+            </div>
+          </div>
+          <div class="feature-item fade-up delay-3">
+            <div class="feature-icon"><i data-lucide="heart" style="width:20px;height:20px;"></i></div>
+            <div>
+              <div class="feature-title">Préparé avec Passion</div>
+              <div class="feature-desc">Chaque plat est une expression de notre amour culinaire.</div>
+            </div>
+          </div>
+          <div class="feature-item fade-up delay-4">
+            <div class="feature-icon"><i data-lucide="users" style="width:20px;height:20px;"></i></div>
+            <div>
+              <div class="feature-title">Accueil Chaleureux</div>
+              <div class="feature-desc">Un cadre convivial pour familles et amis.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" aria-labelledby="menu-h2">
+  <div class="section-inner">
+    <div class="menu-head">
+      <div>
+        <p class="section-tag">Nos Spécialités</p>
+        <h2 id="menu-h2" class="section-title">Des plats qui racontent <span>notre patrimoine</span></h2>
+      </div>
+      <p class="section-desc" style="max-width:320px;">Chaque semaine mérite son festin. Disponibles tous les jours à partir de 12H00.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card fade-up">
+        <div class="menu-card-img">
+          <img src="https://picsum.photos/seed/grilled-exotic1/600/400" alt="Crocodile cuisiné à la congolaise — spécialité rare d'Espace Uélé" loading="lazy" />
+          <span class="menu-card-tag">Signature</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-title">Crocodile</h3>
+          <p class="menu-card-desc">Une spécialité rare et audacieuse, cuisinée selon les traditions ancestrales du bassin du Congo avec des épices locales soigneusement sélectionnées.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-meta"><i data-lucide="clock" style="width:13px;height:13px;"></i> À partir de 12H00</div>
+            <div class="menu-card-meta"><i data-lucide="star" style="width:13px;height:13px;"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up delay-1">
+        <div class="menu-card-img">
+          <img src="https://picsum.photos/seed/duck-sauce22/600/400" alt="Canard à la mwamba, sauce congolaise traditionnelle" loading="lazy" />
+          <span class="menu-card-tag">Traditionnel</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-title">Canard à la Mwamba</h3>
+          <p class="menu-card-desc">Le canard mijoté longuement dans la sauce mwamba, un classique congolais riche et savoureux qui fond en bouche à chaque bouchée.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-meta"><i data-lucide="clock" style="width:13px;height:13px;"></i> À partir de 12H00</div>
+            <div class="menu-card-meta"><i data-lucide="star" style="width:13px;height:13px;"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up delay-2">
+        <div class="menu-card-img">
+          <img src="https://picsum.photos/seed/rabbit-stew55/600/400" alt="Lapin à la mwamba, sauce congolaise onctueuse" loading="lazy" />
+          <span class="menu-card-tag">Populaire</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-title">Lapin à la Mwamba</h3>
+          <p class="menu-card-desc">Tendre lapin cuisiné dans la sauce mwamba onctueuse — un mariage parfait de saveurs douces et épicées, emblème de la cuisine congolaise.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-meta"><i data-lucide="clock" style="width:13px;height:13px;"></i> À partir de 12H00</div>
+            <div class="menu-card-meta"><i data-lucide="star" style="width:13px;height:13px;"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up delay-3">
+        <div class="menu-card-img">
+          <img src="https://picsum.photos/seed/snails-africa33/600/400" alt="Escargot géant africain cuisiné avec des herbes locales" loading="lazy" />
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-title">Escargot</h3>
+          <p class="menu-card-desc">Des escargots géants africains finement préparés avec des herbes et épices locales pour un goût authentiquement congolais et délicat.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-meta"><i data-lucide="clock" style="width:13px;height:13px;"></i> À partir de 12H00</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up delay-4">
+        <div class="menu-card-img">
+          <img src="https://picsum.photos/seed/river-fish66/600/400" alt="Poisson frais du fleuve Congo préparé à la congolaise" loading="lazy" />
+          <span class="menu-card-tag">Frais du Jour</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-title">Poisson du Fleuve</h3>
+          <p class="menu-card-desc">Directement pêché dans les eaux du fleuve Congo, ce poisson frais est préparé avec des techniques locales qui préservent toute sa saveur naturelle.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-meta"><i data-lucide="clock" style="width:13px;height:13px;"></i> À partir de 12H00</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up delay-5">
+        <div class="menu-card-img">
+          <img src="https://picsum.photos/seed/exotic-meat88/600/400" alt="Tortue et phacochère, spécialités exotiques d'Espace Uélé" loading="lazy" />
+          <span class="menu-card-tag">Exotique</span>
+        </div>
+        <div class="menu-card-body">
+          <h3 class="menu-card-title">Tortue &amp; Phacochère</h3>
+          <p class="menu-card-desc">Deux délices exotiques rares — la tortue et le phacochère — cuisinés avec patience et expertise pour des saveurs absolument incomparables et mémorables.</p>
+          <div class="menu-card-footer">
+            <div class="menu-card-meta"><i data-lucide="clock" style="width:13px;height:13px;"></i> À partir de 12H00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" aria-labelledby="galerie-h2">
+  <div class="section-inner">
+    <div class="galerie-header fade-up">
+      <p class="section-tag">Notre Univers</p>
+      <h2 id="galerie-h2" class="section-title">Un cadre <span>chaleureux</span> et authentique</h2>
+    </div>
+    <div class="galerie-grid">
+      <div class="galerie-item">
+        <img src="https://picsum.photos/seed/africandining55/800/600" alt="Ambiance intérieure chaleureuse du restaurant Espace Uélé" loading="lazy" />
+        <div class="galerie-overlay"><div class="galerie-overlay-icon"><i data-lucide="zoom-in" style="width:32px;height:32px;"></i></div></div>
+      </div>
+      <div class="galerie-item">
+        <img src="https://picsum.photos/seed/food-plating11/400/300" alt="Présentation soignée d'un plat signature" loading="lazy" />
+        <div class="galerie-overlay"><div class="galerie-overlay-icon"><i data-lucide="zoom-in" style="width:26px;height:26px;"></i></div></div>
+      </div>
+      <div class="galerie-item">
+        <img src="https://picsum.photos/seed/cooking-local22/400/300" alt="Préparation artisanale d'un plat traditionnel congolais" loading="lazy" />
+        <div class="galerie-overlay"><div class="galerie-overlay-icon"><i data-lucide="zoom-in" style="width:26px;height:26px;"></i></div></div>
+      </div>
+      <div class="galerie-item">
+        <img src="https://picsum.photos/seed/fresh-spices44/400/300" alt="Épices et ingrédients frais du terroir congolais" loading="lazy" />
+        <div class="galerie-overlay"><div class="galerie-overlay-icon"><i data-lucide="zoom-in" style="width:26px;height:26px;"></i></div></div>
+      </div>
+      <div class="galerie-item">
+        <img src="https://picsum.photos/seed/table-decor77/400/300" alt="Table élégamment dressée pour un dîner à Espace Uélé" loading="lazy" />
+        <div class="galerie-overlay"><div class="galerie-overlay-icon"><i data-lucide="zoom-in" style="width:26px;height:26px;"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="contact-h2">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <p class="section-tag">Contact</p>
+        <h2 id="contact-h2" class="section-title">Venez nous <span>rendre visite</span></h2>
+        <p class="section-desc">Ouverts tous les jours dès 12H00. Réservation recommandée pour les groupes.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i data-lucide="map-pin" style="width:20px;height:20px;"></i></div>
+            <div>
+              <div class="contact-item-label">Adresse</div>
+              <div class="contact-item-value">7676, Route Bihinama, Quartier Kabulameshi, Commune Annexe — Lubumbashi</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i data-lucide="mail" style="width:20px;height:20px;"></i></div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">restaurantuele@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i data-lucide="clock" style="width:20px;height:20px;"></i></div>
+            <div>
+              <div class="contact-item-label">Horaires</div>
+              <div class="contact-item-value">Tous les jours — ouverture à 12H00</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i data-lucide="phone" style="width:20px;height:20px;"></i></div>
+            <div>
+              <div class="contact-item-label">WhatsApp</div>
+              <div class="contact-item-value">+243 840 718 364</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a href="https://www.instagram.com/espace.uele" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram Espace Uélé">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/243840718364" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp Espace Uélé">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </a>
+          <a href="mailto:restaurantuele@gmail.com" class="social-btn" aria-label="Envoyer un email à Espace Uélé">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <h3 class="form-title">Envoyer un Message</h3>
+        <p class="form-sub">Remplissez le formulaire et nous vous répondrons directement via WhatsApp.</p>
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">Nom complet <span>*</span></label>
+              <input type="text" id="fname" class="form-control" placeholder="Votre nom complet" autocomplete="name" />
+              <div class="form-error" id="fnameErr">Veuillez saisir votre nom.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="femail">Adresse email <span>*</span></label>
+              <input type="email" id="femail" class="form-control" placeholder="votre@email.com" autocomplete="email" />
+              <div class="form-error" id="femailErr">Adresse email invalide.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fphone">Téléphone</label>
+            <input type="tel" id="fphone" class="form-control" placeholder="+243 XXX XXX XXX" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fmessage">Message <span>*</span></label>
+            <textarea id="fmessage" class="form-control" rows="5" placeholder="Décrivez votre demande, réservation ou question..."></textarea>
+            <div class="form-error" id="fmessageErr">Veuillez saisir votre message.</div>
+          </div>
+          <button type="button" class="form-submit" id="submitBtn" onclick="handleFormSubmit()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Envoyer via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-name">Espace Uélé</div>
+      <div class="footer-logo-tagline">Art Culinaire Congolais</div>
+      <p class="footer-desc">Un cadre dédié à la promotion de l'art culinaire congolais, mettant en avant les produits du terroir avec une touche moderne à Lubumbashi.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/espace.uele" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://wa.me/243840718364" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </a>
+        <a href="mailto:restaurantuele@gmail.com" class="social-btn" aria-label="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="#hero">Accueil</a></li>
+        <li><a href="#apropos">À Propos</a></li>
+        <li><a href="#menu">Notre Menu</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Nos Plats</div>
+      <ul class="footer-links">
+        <li><a href="#menu">Crocodile</a></li>
+        <li><a href="#menu">Canard à la Mwamba</a></li>
+        <li><a href="#menu">Lapin à la Mwamba</a></li>
+        <li><a href="#menu">Escargot</a></li>
+        <li><a href="#menu">Poisson du Fleuve</a></li>
+        <li><a href="#menu">Nzombo &amp; Npose</a></li>
+        <li><a href="#menu">Tortue &amp; Phacochère</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Informations</div>
+      <ul class="footer-links">
+        <li><a href="mailto:restaurantuele@gmail.com">restaurantuele@gmail.com</a></li>
+        <li><a href="https://wa.me/243840718364">+243 840 718 364</a></li>
+        <li><a href="#contact">Lubumbashi, RDC</a></li>
+        <li><a href="#contact">7676, Route Bihinama</a></li>
+        <li><a href="#contact">Ouvert 7j/7 — dès 12H</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">&copy; 2025 Espace Uélé. Tous droits réservés.</div>
+    <div class="footer-legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-tooltip">Contactez-nous sur WhatsApp</div>
+  <a href="https://wa.me/243840718364?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site%20web." target="_blank" rel="noopener noreferrer" class="wa-btn" aria-label="Ouvrir WhatsApp Espace Uélé">
+    <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </a>
+</div>
+
+<script>
+  // Init Lucide icons
+  lucide.createIcons();
+
+  // --- BURGER MENU ---
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+
+  burgerBtn.addEventListener('click', function () {
+    var isOpen = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', isOpen);
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // --- NAVBAR SCROLL ---
+  window.addEventListener('scroll', function () {
+    var nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 40
+      ? '0 4px 32px rgba(0,0,0,0.32)'
+      : 'none';
+  });
+
+  // --- SCROLL FADE-UP ANIMATIONS ---
+  var fadeEls = document.querySelectorAll('.fade-up');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    fadeEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  // --- FORM HELPERS ---
+  function sanitize(val) {
+    return val.trim().replace(/[<>"'`]/g, '');
+  }
+
+  function isValidEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  }
+
+  function setError(inputId, errId, show) {
+    var input = document.getElementById(inputId);
+    var err = document.getElementById(errId);
+    if (input) input.classList.toggle('error', show);
+    if (err) err.classList.toggle('show', show);
+  }
+
+  // Remove errors on input
+  ['fname', 'femail', 'fmessage'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', function () {
+        setError(id, id + 'Err', false);
+      });
+    }
+  });
+
+  // --- WHATSAPP FORM SUBMIT ---
+  function handleFormSubmit() {
+    var name = document.getElementById('fname').value;
+    var email = document.getElementById('femail').value;
+    var phone = document.getElementById('fphone').value;
+    var message = document.getElementById('fmessage').value;
+
+    var valid = true;
+
+    if (!sanitize(name)) { setError('fname', 'fnameErr', true); valid = false; }
+    else { setError('fname', 'fnameErr', false); }
+
+    if (!isValidEmail(sanitize(email))) { setError('femail', 'femailErr', true); valid = false; }
+    else { setError('femail', 'femailErr', false); }
+
+    if (!sanitize(message)) { setError('fmessage', 'fmessageErr', true); valid = false; }
+    else { setError('fmessage', 'fmessageErr', false); }
+
+    if (!valid) return;
+
+    var sName    = sanitize(name);
+    var sEmail   = sanitize(email);
+    var sPhone   = sanitize(phone) || 'Non renseigné';
+    var sMessage = sanitize(message);
+
+    var text =
+      'Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site%20web.%0A%0A' +
+      'Nom%20%3A%20' + encodeURIComponent(sName) + '%0A' +
+      'Email%20%3A%20' + encodeURIComponent(sEmail) + '%0A' +
+      'T%C3%A9l%C3%A9phone%20%3A%20' + encodeURIComponent(sPhone) + '%0A%0A' +
+      'Message%20%3A%0A' + encodeURIComponent(sMessage);
+
+    window.open('https://wa.me/243840718364?text=' + text, '_blank');
+  }
+</script>
+</body>
+</html>
+<!--
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://espaceuele.com/</loc>
+    <lastmod>2025-03-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://espaceuele.com/#apropos</loc>
+    <lastmod>2025-03-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://espaceuele.com/#menu</loc>
+    <lastmod>2025-03-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://espaceuele.com/#galerie</loc>
+    <lastmod>2025-03-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://espaceuele.com/#contact</loc>
+    <lastmod>2025-03-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
+-->
